@@ -96,6 +96,7 @@ T("schema: RLS enabled on all tables + price rules present", () => {
   for (const k of ["price_order", "mandi_prices_unique", "lower(variety)", "mandi_can_manage_market", "mandi_prices_audit", "Asia/Kolkata"]) assert(sql.includes(k), k);
   assert(!/create policy \w+ on mandi_prices for (insert|update|delete) [^;]*to anon/.test(sql));
 });
+T("schema: explicit API grants present", () => { const sql = fs.readFileSync("schema.sql", "utf8"); for (const k of ["grant usage on schema public to anon", "grant select on mandi_states", "notify pgrst"]) assert(sql.includes(k), k); });
 T("schema: balanced parentheses and $$ blocks", () => {
   const sql = fs.readFileSync("schema.sql", "utf8").replace(/--.*$/gm, "").replace(/'[^']*'/g, "''");
   assert.strictEqual((sql.match(/\(/g) || []).length, (sql.match(/\)/g) || []).length); assert.strictEqual((sql.match(/\$\$/g) || []).length % 2, 0);

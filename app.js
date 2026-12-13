@@ -6,6 +6,7 @@
   var M = { crops: [], districts: [], markets: [], sources: {} }, db = null, chart = null;
   var rerender = {}; // view -> function to redraw last result after language change
 
+  function detail(e) { return e && (e.code || e.message) ? " [" + (e.code ? e.code + ": " : "") + (e.message || "") + "]" : ""; }
   function msg(el, cls, text) { el.innerHTML = '<p class="notice ' + cls + '">' + esc(text) + "</p>"; }
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function marketsOf(districtId) { return M.markets.filter(function (m) { return !districtId || m.district_id === districtId; }); }
@@ -68,7 +69,7 @@
         .in("market_id", ids).gte("price_date", U.addDays(U.todayIST(), -C.LOOKBACK_DAYS))
         .order("price_date", { ascending: false }).limit(2000));
       rerender.home = function () { renderHome(rows); }; rerender.home();
-    } catch (e) { console.error(e); msg(out, "err", t("err_load")); }
+    } catch (e) { console.error(e); msg(out, "err", t("err_load") + detail(e)); }
   }
   function renderHome(rows) {
     var out = $("homeOut"), perCrop = {};
@@ -108,7 +109,7 @@
       var rows = await q(qb.order("price_date", { ascending: false }).limit(2000));
       if (!date) rows = U.latestPerMarket(rows);
       rerender.search = function () { renderTable(out, rows, null); }; rerender.search();
-    } catch (err) { console.error(err); msg(out, "err", t("err_load")); }
+    } catch (err) { console.error(err); msg(out, "err", t("err_load") + detail(err)); }
   }
 
   function renderTable(out, rows, stats) {
@@ -154,7 +155,7 @@
           '</span></div><div class="stat"><b>' + U.formatINR(st.spread) + "</b><span>" + esc(t("spread")) + "</span></div></div>" + box.innerHTML;
       };
       rerender.compare();
-    } catch (err) { console.error(err); msg(out, "err", t("err_load")); }
+    } catch (err) { console.error(err); msg(out, "err", t("err_load") + detail(err)); }
   }
 
   /* ---------- Trend ---------- */
@@ -169,7 +170,7 @@
         .order("price_date", { ascending: false }).limit(300));
       var pts = U.lastNDates(rows, 7);
       rerender.trend = function () { renderTrend(out, pts, rows.some(isDemo)); }; rerender.trend();
-    } catch (err) { console.error(err); msg(out, "err", t("err_load")); }
+    } catch (err) { console.error(err); msg(out, "err", t("err_load") + detail(err)); }
   }
   function renderTrend(out, pts, demo) {
     if (chart) { chart.destroy(); chart = null; }
@@ -228,7 +229,7 @@
     if (!window.supabase || !window.supabase.createClient) { msg($("globalMsg"), "err", t("err_load") + " (Supabase library)"); return; }
     db = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: false } });
     try { await loadMasters(); await loadHome(); }
-    catch (e) { console.error(e); msg($("globalMsg"), "err", t("err_load") + (e && (e.code === "42P01" || e.code === "PGRST205") ? " – run schema.sql in Supabase first." : "")); }
+    catch (e) { console.error(e); msg($("globalMsg"), "err", t("err_load") + detail(e) + (e && (e.code === "42P01" || e.code === "PGRST205") ? " – run schema.sql in Supabase first." : "")); }
   }
   document.addEventListener("DOMContentLoaded", init);
 })();

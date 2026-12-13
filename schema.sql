@@ -242,3 +242,16 @@ insert into mandi_sources (name, url) values
   ('e-NAM','https://enam.gov.in'),
   ('DEMO – not real',null)
 on conflict (name) do nothing;
+
+-- ---------------------------------------------------------------- Data API privileges
+-- Newer Supabase projects do NOT auto-grant table access to the API roles. Without these
+-- lines the site fails with "permission denied for table" (42501) even though RLS is fine.
+-- RLS above still decides WHO can do WHAT; grants only let the policies be evaluated.
+grant usage on schema public to anon, authenticated;
+grant select on mandi_states, mandi_districts, mandi_markets, mandi_crops, mandi_sources, mandi_prices to anon;
+grant select, insert, update, delete on mandi_states, mandi_districts, mandi_markets, mandi_crops, mandi_sources,
+      mandi_prices, mandi_admins to authenticated;
+grant select on mandi_price_audit to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function mandi_is_admin(), mandi_is_super(), mandi_can_manage_market(int) to anon, authenticated;
+notify pgrst, 'reload schema';
