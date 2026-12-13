@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://vzprezfryvhqbuufravo.supabase.co wss://vzprezfryvhqbuufravo.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<title>Daily Mandi Price Board – ದೈನಂದಿನ ಮಂಡಿ ಬೆಲೆ – दैनिक मंडी भाव</title>
+<meta name="description" content="Daily APMC crop prices for Belagavi and nearby Karnataka and Maharashtra markets in Kannada, English and Marathi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Baloo+Tamma+2:wght@700;800&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌾%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div><h1 class="brand" data-i18n="brand">Daily Mandi Price Board</h1><p class="tag" data-i18n="tagline"></p></div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="kn">ಕನ್ನಡ</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="mr">मराठी</button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="home" class="active" data-i18n="nav_home">Home</button>
+      <button type="button" data-view="search" data-i18n="nav_search">Price search</button>
+      <button type="button" data-view="compare" data-i18n="nav_compare">Compare markets</button>
+      <button type="button" data-view="trend" data-i18n="nav_trend">Price trend</button>
+      <button type="button" data-view="about" data-i18n="nav_about">About</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="globalMsg" role="status" aria-live="polite"></div>
+
+  <section class="view active" id="view-home">
+    <h2 data-i18n="highlights_title"></h2>
+    <p class="hint"><span data-i18n="latest_update"></span>: <b id="latestUpdate">–</b></p>
+    <form class="filters" id="homeForm">
+      <label><span data-i18n="lbl_district"></span><select id="homeDistrict"></select></label>
+    </form>
+    <div id="homeOut"></div>
+  </section>
+
+  <section class="view" id="view-search">
+    <h2 data-i18n="nav_search"></h2>
+    <form class="filters" id="searchForm">
+      <label><span data-i18n="lbl_crop"></span><select id="sCrop"></select></label>
+      <label><span data-i18n="lbl_district"></span><select id="sDistrict"></select></label>
+      <label><span data-i18n="lbl_market"></span><select id="sMarket"></select></label>
+      <label><span data-i18n="lbl_date"></span><input type="date" id="sDate"></label>
+      <button class="btn" type="submit" data-i18n="btn_search">Search</button>
+    </form>
+    <div id="searchOut"></div>
+  </section>
+
+  <section class="view" id="view-compare">
+    <h2 data-i18n="compare_title"></h2>
+    <p class="hint" data-i18n="compare_hint"></p>
+    <form class="filters" id="compareForm">
+      <label><span data-i18n="lbl_crop"></span><select id="cCrop" required></select></label>
+      <label><span data-i18n="lbl_district"></span><select id="cDistrict"></select></label>
+      <button class="btn" type="submit" data-i18n="btn_compare">Compare</button>
+    </form>
+    <div id="compareOut"></div>
+  </section>
+
+  <section class="view" id="view-trend">
+    <h2 data-i18n="trend_title"></h2>
+    <form class="filters" id="trendForm">
+      <label><span data-i18n="lbl_crop"></span><select id="tCrop" required></select></label>
+      <label><span data-i18n="lbl_district"></span><select id="tDistrict"></select></label>
+      <label><span data-i18n="lbl_market"></span><select id="tMarket" required></select></label>
+      <button class="btn" type="submit" data-i18n="btn_trend">Show trend</button>
+    </form>
+    <div id="trendOut"></div>
+  </section>
+
+  <section class="view" id="view-about">
+    <div class="prose">
+      <h2 data-i18n="about_title"></h2>
+      <p data-i18n="about_body"></p>
+      <p class="notice warn" data-i18n="disclaimer"></p>
+      <p>AGMARKNET: <a href="https://agmarknet.gov.in" rel="noopener" target="_blank">agmarknet.gov.in</a> · e-NAM: <a href="https://enam.gov.in" rel="noopener" target="_blank">enam.gov.in</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-i18n="disclaimer"></span> · <a href="admin.html" data-i18n="admin_link">Admin</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

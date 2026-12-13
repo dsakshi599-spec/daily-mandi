@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://vzprezfryvhqbuufravo.supabase.co wss://vzprezfryvhqbuufravo.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<title>Admin – Daily Mandi Price Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔐%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow adminbar">
+      <div><h1 class="brand">Mandi Price Board – Admin</h1><p class="tag" id="who">Restricted area. Price entry is logged.</p></div>
+      <div><a class="btn alt small" href="index.html" style="color:inherit">Farmer site</a> <button class="btn alt small hidden" id="logoutBtn" type="button" style="color:inherit">Log out</button></div>
+    </div>
+    <nav class="tabs hidden" id="adminTabs" aria-label="Admin sections"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="flash" role="status" aria-live="polite"></div>
+  <div class="loginbox" id="loginBox">
+    <h2>Admin login</h2>
+    <p class="hint">Farmers do not need to log in. This page is for verified price-entry admins only.</p>
+    <form id="loginForm" autocomplete="on">
+      <label>Email<input type="email" id="lEmail" required autocomplete="username"></label>
+      <label>Password<input type="password" id="lPass" required minlength="8" autocomplete="current-password"></label>
+      <button class="btn" type="submit" id="loginBtn">Log in</button>
+    </form>
+  </div>
+  <div id="adminArea" class="hidden"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="i18n.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
